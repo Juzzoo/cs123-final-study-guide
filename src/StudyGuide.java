@@ -261,6 +261,53 @@ public class StudyGuide {
    *         has a higher average (there will not be a tie)
    */
   public static String higherAverage(ListNode head, TreeNode root) {
-    return null;
-  }
+    double listAverage = (double) sumList(head) / countList(head);
+    double treeAverage = (double) sumTree(root) / countTree(root);
+
+    if (listAverage > treeAverage) {
+        return "list";
+    } else {
+        return "tree";
+    }
+}
+
+public static int sumList(ListNode head) {
+    ListNode current = head;
+    int sum = 0;
+
+    while (current != null) {
+        sum += current.data;
+        current = current.next;
+    }
+
+    return sum;
+}
+
+public static int countList(ListNode head) {
+    ListNode current = head;
+    int count = 0;
+
+    while (current != null) {
+        count++;
+        current = current.next;
+    }
+
+    return count;
+}
+
+public static int sumTree(TreeNode root) {
+    if (root == null) {
+        return 0;
+    }
+
+    return root.data + sumTree(root.left) + sumTree(root.right);
+}
+
+public static int countTree(TreeNode root) {
+    if (root == null) {
+        return 0;
+    }
+
+    return 1 + countTree(root.left) + countTree(root.right);
+}
 }
