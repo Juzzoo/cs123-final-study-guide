@@ -47,8 +47,16 @@ public class StudyGuide {
    * @return the largest of the last 3 values in the list
    */
   public static int maxOfLastThree(ListNode head) {
-    return 0;
-  }
+    ListNode current = head;
+
+    while (current.next.next.next != null) {
+        current = current.next;
+    }
+
+    return Math.max(current.data,
+           Math.max(current.next.data,
+                    current.next.next.data));
+}
 
   /**
    * Returns the sum of the leaf nodes with even values in the tree.
