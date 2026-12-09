@@ -174,9 +174,73 @@ public class StudyGuide {
    * @return "list" if the list has a higher range, "tree" if the tree
    *         has a higher range (there will not be a tie)
    */
-  public static String higherRange(ListNode head, TreeNode root) {
-    return null;
-  }
+  public static int maxList(ListNode head) {
+        ListNode current = head;
+        int max = head.data;
+
+        while (current != null) {
+            max = Math.max(max, current.data);
+            current = current.next;
+        }
+
+        return max;
+    }
+
+
+    public static int minList(ListNode head) {
+        ListNode current = head;
+        int min = head.data;
+
+        while (current != null) {
+            min = Math.min(min, current.data);
+            current = current.next;
+        }
+
+        return min;
+    }
+
+
+    public static int maxTree(TreeNode root) {
+        if (root == null) {
+            return Integer.MIN_VALUE;
+        }
+
+        return Math.max(root.data,
+               Math.max(maxTree(root.left),
+                        maxTree(root.right)));
+    }
+
+
+    public static int minTree(TreeNode root) {
+        if (root == null) {
+            return Integer.MAX_VALUE;
+        }
+
+        return Math.min(root.data,
+               Math.min(minTree(root.left),
+                        minTree(root.right)));
+    }
+
+
+    public static long rangeList(ListNode head) {
+        return (long) maxList(head) - minList(head);
+    }
+
+
+    public static long rangeTree(TreeNode root) {
+        return (long) maxTree(root) - minTree(root);
+    }
+
+
+    public static String higherRange(ListNode head, TreeNode root) {
+        if (rangeList(head) > rangeTree(root)) {
+            return "list";
+        } else {
+            return "tree";
+        }
+    }
+
+
 
   /**
    * Returns which has a higher average value: the given linked list or
